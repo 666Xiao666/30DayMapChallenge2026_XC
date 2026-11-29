@@ -12,6 +12,10 @@
 # Example code in package build process
 *-Ex.R
 
+# Large spatial datasets
+*.tif
+*.tiff
+
 # Output files from R CMD build
 /*.tar.gz
 
