@@ -41,10 +41,10 @@ format:
   - [Day 12](#power), [Day 15](#inside-out)
   - [Day 16](#collaborative-map), [Day 18](#null), [Day 19](#senses-smell)
   - [Day 21](#openstreetmap), [Day 22](#projections), [Day 24](#network), [Day 25](#is-this-a-map)
-  - [Day 26](#water), [Day 27](#new-tool) [(in Python)]{.smallcaps}, [Day 28](#senses-feeling), Day 29.
+  - [Day 26](#water), [Day 27](#new-tool) [(in Python)]{.smallcaps}, [Day 28](#senses-feeling).
 
 - - **Map & schematic code:**
-  - [Day 4](#clusters), [Day 11](#senses-sound), [Day 17](#light--dark), [Day 20](#hexagons), [Day 23](#senses-taste).
+  - [Day 4](#clusters), [Day 11](#senses-sound), [Day 17](#light--dark), [Day 20](#hexagons), [Day 23](#senses-taste), [Day 29](#raster).
 
 - - **Map without data and/or code:**
   - [Day 10](#prompting-only), [Day 13](#interactions) [(primary GEE code is available)]{.smallcaps}, [Day 14](#borgesian-map), Day 30.
@@ -1392,3 +1392,106 @@ tm_crs("auto")   + tm_credits(
     position = c("right", "bottom"), bg = FALSE,fontfamily = "serif"
   ) + tm_components(position = c("left", "top"), frame = FALSE, group_id = 1)
 ```
+
+# Raster
+
+To do something cool with "raster", I abandoned land and used the GEBCO_2026 Grid (General Bathymetric Chart of the Oceans) to present ocean depths. A voyage into the ocean can be incredibly attractive. 🛥️
+
+```{r day29pre, eval = FALSE}
+#| code-summary: "Load data"
+#| code-fold: true
+#| code-line-numbers: false
+# Import the elevation data
+ocean_rs <- terra::rast("data/gebco_2026_n90.0_s0.0_w-90.0_e0.0_geotiff.tif")
+
+# Define the study area
+# xmin, xmax, ymin, ymax
+aoi <- terra::ext(-40, -10, 10, 40)
+
+# Crop the raster
+ocean_crop <- terra::crop(ocean_rs, aoi)
+
+# Remove terrestrial elevations
+ocean_crop <- terra::ifel(
+  ocean_crop < 0, ocean_crop, NA
+)
+
+# Convert negative elevation to positive ocean depth
+ocean_depth <- -ocean_crop
+
+names(ocean_depth) <- "depth"
+```
+
+```{r, day29mapping, eval = FALSE}
+#| code-summary: "Mapping"
+#| code-fold: true
+#| code-line-numbers: false
+tmap_mode("plot")
+depth_breaks <- c(
+  0, 200, 500, 1000, 2000,
+  3000, 4000, Inf
+)
+
+depth_colors <- c(
+  "#E0F7FA",
+  "#B3E5FC",
+  "#81D4FA",
+  "#42A5D5",
+  "#2171B5",
+  "#084594",
+  "#081D58"
+)
+
+tm_shape(ocean_depth, is.main = TRUE) +
+  tm_raster(
+    col = "depth",
+    col.scale = tm_scale_intervals(
+      breaks = depth_breaks,
+      values = depth_colors,
+      value.na = "transparent",
+      labels = c(
+        "0–200",
+        "200–500",
+        "500–1,000",
+        "1,000–2,000",
+        "2,000–3,000",
+        "3,000–4,000",
+        "≥ 4,000"
+      )
+    ),
+    col.legend = tm_legend(
+      title = "Ocean depth (m)",
+      na.show = FALSE,
+      position = tm_pos_out("right", "center")
+    )
+  ) +
+  tm_grid(
+    col = "grey60",
+    lwd = 0.5
+  ) +
+  tm_title(
+    "Beneath the North Atlantic",
+    size = 1.5, fontfamily = "serif",fontface = "bold"
+  ) +  tm_title(
+    "Bathymetry of the Central and Eastern North Atlantic Ocean",
+    size = 1.1, fontfamily = "serif"
+  ) + tm_grid() +
+  tm_credits(
+    "© GEBCO 2026 Grid",
+    position = tm_pos_in("left", "bottom"),
+    size = 0.8, color = "white",fontfamily = "serif"
+  ) + tm_credits(
+    "\n29/30DayMapChallenge, 2026",size = 0.6,color = "white",
+    position = tm_pos_in("left", "bottom"), fontfamily = "serif"
+  ) + 
+  tm_credits(
+    "Map: Xiao Cui",color = "white",size = 0.6,
+    position = tm_pos_in("left", "bottom"), fontfamily = "serif"
+  ) +
+  tm_layout(
+    frame = TRUE,
+    bg.color = "white"
+  ) +tm_options(component.autoscale = FALSE)
+```
+
+![Day 29](data/Day29_map_raster.png){width=80%}

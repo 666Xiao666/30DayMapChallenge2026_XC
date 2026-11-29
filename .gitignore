@@ -2,6 +2,10 @@
 .Rhistory
 .Rapp.history
 
+# Large spatial datasets
+*.tif
+*.tiff
+
 # Session Data files
 .RData
 .RDataTmp
