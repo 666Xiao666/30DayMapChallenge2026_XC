@@ -47,7 +47,7 @@ format:
   - [Day 4](#clusters), [Day 11](#senses-sound), [Day 17](#light--dark), [Day 20](#hexagons), [Day 23](#senses-taste), [Day 29](#raster).
 
 - - **Map without data and/or code:**
-  - [Day 10](#prompting-only), [Day 13](#interactions) [(primary GEE code is available)]{.smallcaps}, [Day 14](#borgesian-map), Day 30.
+  - [Day 10](#prompting-only), [Day 13](#interactions) [(primary GEE code is available)]{.smallcaps}, [Day 14](#borgesian-map), [Day 30](#pen--paper).
 :::
 
 **Note**: Some maps in this html looks occupied, but everything would be fine if they were exported by [`tmap_save`](https://r-tmap.github.io/tmap/reference/tmap_save.html). The instructions of each map are from my [LinkedIn](https://www.linkedin.com/in/xiaocui0312/) posts.
@@ -1112,6 +1112,8 @@ tm_title("Well being in Africa", fontfamily = "serif", fontface = "bold") +
 
 Asia is the largest honey producing region with many top producers (and exporters) in recent years. For today's topic "senses: taste", I mapped honey in Asia using "honey" as the paint. 😼 Maybe it's high time to have a cup of honey water after finishing today's map challenge. 😋
 
+Data source: <https://www.fao.org/faostat/en/#data>
+
 ```{r day23mapping, eval = FALSE}
 #| code-summary: "Mapping"
 #| code-fold: true
@@ -1397,6 +1399,8 @@ tm_crs("auto")   + tm_credits(
 
 To do something cool with "raster", I abandoned land and used the GEBCO_2026 Grid (General Bathymetric Chart of the Oceans) to present ocean depths. A voyage into the ocean can be incredibly attractive. 🛥️
 
+Data source: [GEBCO_2026 Grid](https://www.gebco.net/data-products/gridded-bathymetry-data/gebco_2026_grid/)
+
 ```{r day29pre, eval = FALSE}
 #| code-summary: "Load data"
 #| code-fold: true
@@ -1495,3 +1499,11 @@ tm_shape(ocean_depth, is.main = TRUE) +
 ```
 
 ![Day 29](data/Day29_map_raster.png){width=80%}
+
+# Pen & paper
+
+For today's topic "pen & paper", I used a tiny space-time cube to show my daily routes (yes I am a stay-at-home in most cases 🏡). 😆
+
+![Day 30](data/Day30.jpg){width=80%}
+
+[**Wrap up:** Thanks for everyone giving my maps thumbs ups or following me after exploring my recent posts. Your support was my motivation to finish all the challenges during this November. Happy mapping! 😊]{style="color: brown;"}
